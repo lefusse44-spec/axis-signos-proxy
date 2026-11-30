@@ -1,5 +1,5 @@
 // AXIS SIGNOS — Chat Proxy Server
-// Deploy su Railway: PORT + ANTHROPIC_API_KEY come variabili d'ambiente
+require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
@@ -47,7 +47,7 @@ STILE DI RISPOSTA:
 - Il cliente vuole capire la sua vita — non imparare l'astrologia teorica`;
 
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', service: 'axis-chat-proxy', model: 'claude-opus-4-6' });
+  res.json({ status: 'ok', service: 'axis-chat-proxy', model: 'claude-sonnet-4-6' });
 });
 
 app.post('/chat', async (req, res) => {
@@ -66,8 +66,8 @@ app.post('/chat', async (req, res) => {
 
   try {
     const response = await claude.messages.create({
-      model: 'claude-opus-4-6',
-      max_tokens: 1400,
+      model: 'claude-sonnet-4-6',
+      max_tokens: 6000,
       system,
       messages: msgs
     });
